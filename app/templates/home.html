@@ -19,7 +19,28 @@
     <section class="columns">
         <div class="left-col"></div>
         <div class="middle-col">
-            <form action="" method="post">
+            
+            
+            <div class="messages">
+                {% if mesages %}
+                {% for message in messages %}
+                <div class="message">
+                    <div class="body">
+                        {{message}}
+                    </div>
+                    <div class="date-time">
+                       {{sent-at}}
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="no-messages">
+                    Messages appear here
+                </div>
+                {% endif %}
+                
+            </div>
+            <form action="#" method="post">
                 <textarea name="message" id="message" placeholder="Type here..." required></textarea>
                 <button type="submit"><i class="fab fa-telegram"></i></button>
             </form>
