@@ -50,6 +50,44 @@ header select{
     
 }
 
+.middle-col form{
+    position: absolute;
+    bottom: 0;
+    margin: 2px;
+    margin-bottom: 0;
+    width: 100%;
+    display: flex;
+    
+
+}
+
+.middle-col form textarea{
+    width: 95%;
+    padding: 5px;
+    padding-right: 20px;
+    height: 60px;
+    outline: none;
+    border-radius: 10px 10px 0 0;
+
+}
+
+.middle-col form button{
+    
+    
+    border: none;
+    outline: none;
+    cursor: pointer;
+    
+    position: absolute;
+    right: 1%;
+    top: 35%;
+    background-color: unset;
+}
+
+.middle-col form button i{
+    font-size: 30px;
+    color: green;
+}
 footer{
     text-align: center;
     justify-content: center;

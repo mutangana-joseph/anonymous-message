@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
     <title>Anonymous message</title>
 </head>
@@ -17,11 +18,16 @@
     <section class="main">
     <section class="columns">
         <div class="left-col"></div>
-        <div class="middle-col"></div>
+        <div class="middle-col">
+            <form action="" method="post">
+                <textarea name="message" id="message" placeholder="Type here..." required></textarea>
+                <button type="submit"><i class="fab fa-telegram"></i></button>
+            </form>
+        </div>
         <div class="right-col"></div>
     </section>
     <footer>
-        &copy;{{year}} Anonymous-message. All rights reserved
+        &copy;{{year}} Anonymous-Message. All rights reserved
     </footer>
     </section>
    
