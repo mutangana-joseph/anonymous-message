@@ -1,0 +1,59 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    position: relative;
+    height: 100vh;
+}
+header{
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 10px;
+    border-bottom: 1px solid;
+}
+
+header select{
+    border: none;
+    outline: none;
+    cursor: pointer;
+}
+.main{
+    height: 85%;
+}
+.columns{
+    position: relative;
+    display: flex;
+    height: 100%;
+    margin-top: 0;
+    
+
+}
+.left-col,
+.right-col{
+    
+    border: 1px solid;
+    border-top: none;
+    position: relative;
+    
+}
+
+.left-col, .right-col{
+    flex: 1;
+   
+}
+.middle-col{
+    flex: 2;
+    border-bottom: 1px solid;
+    position: relative;
+    
+}
+
+footer{
+    text-align: center;
+    justify-content: center;
+    background-color: #333;
+    padding: 10.5px;
+    color: white;
+}

@@ -3,9 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
     <title>Anonymous message</title>
 </head>
 <body>
-    <h1>Anonymous Message!</h1>
+    <header>
+        <div class="head-message">Anonymous Message</div>
+        <div class="session-type">Home: <select name="type-name" id="">
+            <option value="private">Private</option>
+            <option value="public">Public</option>
+        </select></div>
+    </header>
+    <section class="main">
+    <section class="columns">
+        <div class="left-col"></div>
+        <div class="middle-col"></div>
+        <div class="right-col"></div>
+    </section>
+    <footer>
+        &copy;{{year}} Anonymous-message. All rights reserved
+    </footer>
+    </section>
+   
 </body>
 </html>
