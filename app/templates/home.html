@@ -40,9 +40,9 @@
                 {% endif %}
                 
             </div>
-            <form action="#" method="post">
+            <form action="#" method="post" id="message-form">
                 <textarea name="message" id="message" placeholder="Type here..." required></textarea>
-                <button type="submit"><i class="fab fa-telegram"></i></button>
+                <button type="submit" id="send-message"><i class="fab fa-telegram"></i></button>
             </form>
         </div>
         <div class="right-col"></div>
@@ -52,5 +52,6 @@
     </footer>
     </section>
    
+    <script src="{{url_for('static', filename='js/script.js')}}"></script>
 </body>
 </html>

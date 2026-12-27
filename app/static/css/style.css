@@ -135,6 +135,7 @@ h2 {
 .middle-col form button i{
     font-size: 30px;
     color: green;
+    transform: rotate(40deg);
 }
 footer{
     text-align: center;
