@@ -21,23 +21,8 @@
         <div class="middle-col">
             
             
-            <div class="messages">
-                {% if mesages %}
-                {% for message in messages %}
-                <div class="message">
-                    <div class="body">
-                        {{message}}
-                    </div>
-                    <div class="date-time">
-                       {{sent-at}}
-                    </div>
-                </div>
-                {% endfor %}
-                {% else %}
-                <div class="no-messages">
-                    Messages appear here
-                </div>
-                {% endif %}
+            <div class="messages" id="messages">
+                
                 
             </div>
             <form action="#" method="post" id="message-form">
