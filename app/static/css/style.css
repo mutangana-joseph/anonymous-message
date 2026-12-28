@@ -138,10 +138,15 @@ h2 {
     transform: rotate(40deg);
 }
 
-.middle-col #message-error{
+.middle-col .feedback{
     color: red;
     font-size: x-small;
     text-align: center;
+    display: none;
+}
+
+.middle-col .feedback.success{
+    color: green;
 }
 footer{
     text-align: center;
