@@ -137,6 +137,12 @@ h2 {
     color: green;
     transform: rotate(40deg);
 }
+
+.middle-col #message-error{
+    color: red;
+    font-size: x-small;
+    text-align: center;
+}
 footer{
     text-align: center;
     justify-content: center;
