@@ -3,6 +3,7 @@ import oracledb
 
 def create_message(message):
     connection = None
+    cursor=None
     try:
         connection = get_connection()
         cursor = connection.cursor()
@@ -21,14 +22,16 @@ def create_message(message):
         if connection:
             connection.close()
 
-def get_message():
+def fetch_message():
     connection=None
+    cursor=None
+    messages_cursor=None
     try:
         connection=get_connection()
-        cusor=connection.cursor()
-        out_messages=cusor.var(oracledb.cursor)
-        cusor.callproc("GET_ANONYMOUS_MESSAGE",[out_messages])
-        messages_cursor=messages.getvalue()
+        cursor=connection.cursor()
+        out_messages=cursor.var(oracledb.CURSOR)
+        cursor.callproc("GET_ANONYMOUS_MESSAGE",[out_messages])
+        messages_cursor=out_messages.getvalue()
         rows = messages_cursor.fetchall()
         messages=[]
         for row in rows:
@@ -37,12 +40,17 @@ def get_message():
                 "message_text":row[1],
                 "sent_at":row[2].isoformat()
             })
-        return messages
+        
+        return {"success":True,
+                "feedback":messages}
+    
     except oracledb.Error as e:
         return {"success":False,
                 "feedback":"Internal server error"}
     finally:
-        if cusor:
-            cusor.close()
+        if cursor:
+            cursor.close()
+        if messages_cursor:
+            messages_cursor.close()
         if connection:
             connection.close()
