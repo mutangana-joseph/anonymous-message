@@ -1,5 +1,5 @@
 from flask import Blueprint, request
-from app.database.repositories.message_repository import create_message
+from app.database.repositories.message_repository import (create_message, fetch_message)
 
 message_bp=Blueprint("message", __name__)
 
@@ -20,4 +20,7 @@ def post_message():
 
 @message_bp.route("/api/message", methods=["GET"])
 def get_message():
-    return
+    messages=fetch_message()
+    if messages["success"]:
+        return {"success": messages["feedback"]}, 200
+    return {"error":messages["feedback"]}, 500
