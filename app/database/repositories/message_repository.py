@@ -9,7 +9,7 @@ def create_message(message):
         cursor = connection.cursor()
         feedbback = cursor.var(oracledb.DB_TYPE_VARCHAR)
         cursor.callproc("INSERT_ANONYMOUS_MESSAGE", [message, feedbback])
-        #connection.commit()
+        connection.commit()
         return {"success":True, 
                 "feedback":feedbback.getvalue()}
     except oracledb.Error as e:
