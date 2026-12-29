@@ -1,10 +1,50 @@
 const messageInput=document.getElementById("message");
 const messageForm = document.getElementById("message-form");
 const messageFeedback = document.getElementById("feedback");
+const messagesContainer = document.getElementById("messages");
 
+
+function fetch_messages(){
+    fetch("/api/message")
+        .then(function (response) {
+            return response.json()
+        })
+        .then(function (data) {
+
+
+            if (data.success) {
+                if (data.success.length === 0) {
+                    const noMessage = document.createElement("div");
+                    noMessage.className = "no-messages";
+                    noMessage.textContent = "Messages appear here";
+                    messagesContainer.append(noMessage);
+                    return
+                }
+                data.success.forEach(element => {
+
+                    const message = document.createElement("div");
+                    const messageBody = document.createElement("div");
+                    const sent_at = document.createElement("div");
+
+                    message.className = "message";
+                    messageBody.className = "body";
+                    sent_at.className = "date-time";
+
+                    messageBody.textContent = element.message_text;
+                    sent_at.textContent = element.sent_at;
+                    message.append(messageBody, sent_at);
+
+                    messagesContainer.append(message);
+                });
+
+            }
+
+        })
+
+}
 messageForm.addEventListener("submit", function(event){
+    
     event.preventDefault();
-
     const message = messageInput.value.trim();
     const messageData ={
         message: message
@@ -42,3 +82,5 @@ messageForm.addEventListener("submit", function(event){
        
     })
 })
+
+fetch_messages();
