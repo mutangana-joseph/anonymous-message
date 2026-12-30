@@ -1,128 +1,158 @@
-*{
+* {
     margin: 0;
     padding: 0;
-    
-    
+
+
 }
 
-body{
-    position: relative;
-    height: 100vh;
-    background: black;
-    font-family: 'Inter', sans-serif;
-    color: white;
+:root {
+    --background-color: #101820;
+    --surface-color: #1B2935;
+    --border-color: #334155;
+    --text-color: #E2E8F0;
+    --secondary-text-color: #94A3B8;
+    --accent-color: #2DD4BF;
+    --message-card-color: #354B5C;
 }
-header{
+
+body {
+    position: relative;
+    background: var(--background-color);
+    font-family: 'Inter', sans-serif;
+    color: var(--text-color);
+}
+
+header {
     display: flex;
     justify-content: space-between;
     padding: 15px 10px;
-    border-bottom:#333 1px solid;
+    border-bottom: var(--border-color) 1px solid;
+    position: sticky;
+    top: 0;
 }
 
-header select{
+header select {
     border: none;
     outline: none;
     cursor: pointer;
-    
+
 }
-.main{
-    height: 85%;
-}
-.columns{
+
+.main {}
+
+.columns {
     position: relative;
     display: flex;
     height: 100%;
     margin-top: 0;
-    
+
 
 }
+
 .left-col,
-.right-col{
-    
-    border:#333 1px solid;
+.right-col {
+
+    border: #333 1px solid;
     border-top: none;
     position: relative;
-    
+
 }
 
-.left-col, .right-col{
+.left-col,
+.right-col {
     flex: 1;
-   
+
 }
-.middle-col{
-    
+
+.middle-col {
+    background-color: var(--surface-color);
     flex: 2;
-    border-bottom:#333 1px solid;
+    border-bottom: var(--border-color) 1px solid;
     position: relative;
-    
+    display: flex;
+    flex-direction: column;
+    height: 89vh;
+
 }
 
-h2 {
-    padding: 5px;
-    margin-bottom: 5px;
+.shared {
+    padding: 9px;
+    font-size: large;
 }
 
-.middle-col .messages{
+.middle-col .messages {
     padding: 10px;
-    height: 60vh;
     display: flex;
     flex-direction: column;
     overflow-y: auto;
     scrollbar-width: none;
     gap: 7px;
-    
+    flex: 2;
+
 }
 
 
-.middle-col .messages .message{
-    border-radius: 5px;
-    border: 1px solid;
-    border-left: 3px green solid;
+.middle-col .messages .message {
+    border-radius: 5px 0px 5px 5px;
+    border: var(--border-color) 1px solid;
     padding: 10px;
     display: flex;
     flex-direction: column;
     gap: 2px;
-}
-.middle-col .messages .message .body {
-    color: rgb(216, 214, 214);
-    font-size: smaller;
-}
-.middle-col .messages .message .date-time{
-    color: green;
-    font-size: 8px;
+    background-color: var(--message-card-color);
+    cursor: pointer;
 }
 
-.middle-col .messages .no-messages{
+.middle-col .messages .message:hover {
+    transform: scale(1.01);
+    transition: 1s;
+}
+
+.middle-col .messages .message .body {
+    color: var(--text-color);
+    font-size: 15px;
+
+}
+
+.middle-col .messages .message .date-time {
+    color: var(--secondary-text-color);
+    margin-top: 5px;
+    font-size: 10px;
+}
+
+.middle-col .messages .no-messages {
     transform: translate(-50%, -50%);
     position: fixed;
     top: 20%;
     left: 50%;
 }
 
-.middle-col form{
-    position: absolute;
-    bottom: 0;
-    margin: 2px;
-    margin-bottom: 0;
-    width: 100%;
+.thoughts {
+    padding: 6px;
+}
+
+.middle-col form {
+    position: relative;
     display: flex;
-    
+    flex: 0.6;
+    width: 100%;
 
 }
 
-.middle-col form textarea{
-    width: 95%;
-    padding: 5px;
+.middle-col form textarea {
+
+    padding: 10px;
     padding-right: 20px;
-    height: 60px;
+    width: 100%;
     outline: none;
-    border-radius: 10px 10px 0 0;
-    background: black;
+    border-radius: 20px 20px 0 0;
+    background: var(--surface-color);
     color: white;
+    border: var(--border-color) solid 1px;
 
 }
 
-.middle-col form button{
+.middle-col form button {
     border: none;
     outline: none;
     cursor: pointer;
@@ -132,26 +162,48 @@ h2 {
     background-color: unset;
 }
 
-.middle-col form button i{
+.middle-col form button i {
     font-size: 30px;
-    color: green;
+    color: var(--accent-color);
     transform: rotate(40deg);
 }
 
-.middle-col .feedback{
+.middle-col .feedback {
     color: red;
     font-size: x-small;
     text-align: center;
     display: none;
+    margin-top: 20px;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    bottom: 21%;
+    left: 50%;
+    background-color: aliceblue;
+    border-radius: 5px;
+    padding: 5px;
 }
 
-.middle-col .feedback.success{
+.middle-col .feedback.success {
     color: green;
 }
-footer{
+
+footer {
     text-align: center;
     justify-content: center;
     background-color: #333;
     padding: 10.5px;
     color: white;
+    display: none;
+}
+
+@media screen and (max-width:768px) {
+
+    .left-col,
+    .right-col {
+        display: none;
+    }
+
+    .middle-col {
+        height: 78vh;
+    }
 }
