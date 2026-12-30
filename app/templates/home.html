@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,37 +8,39 @@
     <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
     <title>Anonymous message</title>
 </head>
+
 <body>
     <header>
         <div class="head-message">Anonymous Message</div>
         <div class="session-type">Home: <select name="type-name" id="">
-            <option value="private">Private</option>
-            <option value="public">Public</option>
-        </select></div>
+                <option value="private">Private</option>
+                <option value="public">Public</option>
+            </select></div>
     </header>
     <section class="main">
-    <section class="columns">
-        <div class="left-col"></div>
-        <div class="middle-col">
-            
-            
-            <div class="messages" id="messages">
-                
-                
+        <section class="columns">
+            <div class="left-col"></div>
+            <div class="middle-col">
+                <div class="shared">What others said</div>
+                <div class="messages" id="messages">
+
+                </div>
+                <div class="thoughts">What's on your mind?</div>
+                <div class="feedback success" id="feedback"></div>
+                <form action="#" method="post" id="message-form">
+                    <textarea name="message" id="message" placeholder="Type here..."></textarea>
+                    <button type="submit" id="send-message"><i class="fab fa-telegram"></i></button>
+                </form>
+
             </div>
-            <form action="#" method="post" id="message-form">
-                <textarea name="message" id="message" placeholder="Type here..." ></textarea>
-                <button type="submit" id="send-message"><i class="fab fa-telegram"></i></button>
-            </form>
-            <div class="feedback success" id="feedback"></div>
-        </div>
-        <div class="right-col"></div>
+            <div class="right-col"></div>
+        </section>
+        <footer>
+            &copy;{{year}} Anonymous-Message. All rights reserved
+        </footer>
     </section>
-    <footer>
-        &copy;{{year}} Anonymous-Message. All rights reserved
-    </footer>
-    </section>
-   
+
     <script src="{{url_for('static', filename='js/script.js')}}"></script>
 </body>
+
 </html>
